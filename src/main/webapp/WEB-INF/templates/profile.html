@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <form action="/merchant/update-profile" method="POST" th:object="${profile}">
+      <label>Tên cửa hàng</label>
+<!--      <input type="text" name="restaurantName"/>-->
+<!--        Bị null vì tên field trong form ko khớp với tên thuộc tính trong restaurantprofile (để là name mà form lại là restaurantname)-->
+
+        <input type="text" th:field="*{name}">
+
+      <label>Số điện thoại</label>
+      <input type="text" th:field="*{phone}"/>
+
+      <label>Đang mở cửa: </label>
+<!--      <input type="checkbox" name="active" value="MỞ_CỬA"/>-->
+<!--active ko hoạt động đúng vì nó đang yêu cầu giá trị boolean mà value của input lại là MỞ_CỬA nên Spring ko chuyển về boolean được-->
+
+
+        <input type="checkbox" th:field="*{active}"/>
+
+        <button type="submit">Lưu thông tin</button>
+
+    </form>
+
+</body>
+</html>

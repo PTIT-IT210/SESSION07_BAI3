@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tìm kiếm món ăn</title>
+</head>
+<body>
+<h2>Tìm kiếm món ăn</h2>
+
+<form>
+    <label>Từ khóa</label>
+    <input type="text" name="keyword" placeholder="Nhập tên món cần tìm"/>
+
+    <label>Nhóm món ăn</label>
+    <select name="category">
+        <option value="">Tất cả nhóm</option>
+        <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+    </select>
+
+    <button type="submit">Tìm kiếm</button>
+</form>
+</body>
+</html>
